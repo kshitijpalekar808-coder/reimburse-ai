@@ -1,0 +1,16 @@
+/* Custom styles for Expense Reimbursement module */
+
+.o_kanban_record_body {
+    padding-top: 8px;
+}
+
+.o_kanban_record_bottom {
+    margin-top: 8px;
+    border-top: 1px solid #dee2e6;
+    padding-top: 8px;
+}
+
+.o_dropdown_kanban .badge {
+    font-size: 0.85em;
+    padding: 0.35em 0.65em;
+}

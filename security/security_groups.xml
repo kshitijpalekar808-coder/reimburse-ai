@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================================================================ -->
+    <!--  Security Groups                                                  -->
+    <!-- ================================================================ -->
+
+    <record id="module_category_expense_reimbursement" model="ir.module.category">
+        <field name="name">Expense Reimbursement</field>
+        <field name="description">Manage expense reimbursement roles.</field>
+        <field name="sequence">100</field>
+    </record>
+
+    <!-- Employee: can submit expenses, view their own -->
+    <record id="group_expense_employee" model="res.groups">
+        <field name="name">Employee</field>
+        <field name="category_id" ref="module_category_expense_reimbursement"/>
+        <field name="comment">Can submit expense claims and view their own history.</field>
+    </record>
+
+    <!-- Manager: inherits Employee; can approve/reject team expenses -->
+    <record id="group_expense_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="category_id" ref="module_category_expense_reimbursement"/>
+        <field name="implied_ids" eval="[(4, ref('group_expense_employee'))]"/>
+        <field name="comment">Can approve/reject expenses. Sees all team expenses.</field>
+    </record>
+
+    <!-- Admin: full access — configure rules, override approvals, see all -->
+    <record id="group_expense_admin" model="res.groups">
+        <field name="name">Administrator</field>
+        <field name="category_id" ref="module_category_expense_reimbursement"/>
+        <field name="implied_ids" eval="[(4, ref('group_expense_manager'))]"/>
+        <field name="comment">Full access: configure approval rules, manage users, override approvals.</field>
+    </record>
+
+    <!-- ================================================================ -->
+    <!--  Record Rules (Row-Level Security)                               -->
+    <!-- ================================================================ -->
+
+    <!-- Employees see only their own expense claims -->
+    <record id="rule_expense_claim_employee_own" model="ir.rule">
+        <field name="name">Expense Claim: Employee sees own</field>
+        <field name="model_id" ref="model_expense_claim"/>
+        <field name="domain_force">[('employee_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_expense_employee'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Managers see their own + all claims where they are an approver -->
+    <record id="rule_expense_claim_manager_team" model="ir.rule">
+        <field name="name">Expense Claim: Manager sees team</field>
+        <field name="model_id" ref="model_expense_claim"/>
+        <field name="domain_force">
+            ['|',
+                ('employee_id', '=', user.id),
+                ('approval_line_ids.approver_id', '=', user.id)
+            ]
+        </field>
+        <field name="groups" eval="[(4, ref('group_expense_manager'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Admins see ALL expense claims -->
+    <record id="rule_expense_claim_admin_all" model="ir.rule">
+        <field name="name">Expense Claim: Admin sees all</field>
+        <field name="model_id" ref="model_expense_claim"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_expense_admin'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+</odoo>

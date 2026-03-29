@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="seq_expense_claim" model="ir.sequence">
+            <field name="name">Expense Claim Reference</field>
+            <field name="code">expense.claim</field>
+            <field name="prefix">EXP/%(year)s/%(month)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+            <!--
+                Generates references like: EXP/2025/03/0001
+                The company_id=False makes it global; each company shares
+                the counter (simplest setup for a hackathon — per-company
+                sequences can be added later).
+            -->
+        </record>
+
+    </data>
+</odoo>

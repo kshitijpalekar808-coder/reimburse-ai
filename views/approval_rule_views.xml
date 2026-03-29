@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================================ -->
+    <!--  Approval Rules standalone FORM (for stat button action)     -->
+    <!-- ============================================================ -->
+
+    <record id="view_expense_approval_rule_form" model="ir.ui.view">
+        <field name="name">expense.approval.rule.form</field>
+        <field name="model">expense.approval.rule</field>
+        <field name="arch" type="xml">
+            <form string="Approval Rule">
+                <sheet>
+                    <group>
+                        <group string="Rule Definition">
+                            <field name="name"/>
+                            <field name="rule_type" widget="radio"/>
+                            <field name="required_percentage"
+                                   attrs="{'invisible': [('rule_type', '=', 'specific')],
+                                           'required': [('rule_type', 'in', ['percentage', 'hybrid'])]}"/>
+                            <field name="specific_approver_id"
+                                   attrs="{'invisible': [('rule_type', '=', 'percentage')],
+                                           'required': [('rule_type', 'in', ['specific', 'hybrid'])]}"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Amount Filter (optional)">
+                            <field name="min_amount"/>
+                            <field name="max_amount"/>
+                            <div class="text-muted col-lg-10" style="padding-top:4px">
+                                Leave at 0 to apply to all expense amounts.
+                            </div>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!--  Action for stat button                                      -->
+    <!-- ============================================================ -->
+
+    <record id="action_expense_approval_rule" model="ir.actions.act_window">
+        <field name="name">Conditional Rules</field>
+        <field name="res_model">expense.approval.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('config_id', '=', active_id)]</field>
+        <field name="context">{'default_config_id': active_id}</field>
+    </record>
+
+</odoo>

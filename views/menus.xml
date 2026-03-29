@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================ -->
+    <!--  Top Level Menus                                             -->
+    <!-- ============================================================ -->
+
+    <menuitem id="menu_expense_root"
+              name="Expenses Admin"
+              sequence="100"
+              web_icon="expense_reimbursement,static/description/icon.png"/>
+
+    <!-- ============================================================ -->
+    <!--  Dashboard / Core Menus                                      -->
+    <!-- ============================================================ -->
+
+    <menuitem id="menu_expense_dashboard"
+              name="My Expenses"
+              parent="menu_expense_root"
+              action="action_expense_claim_employee"
+              sequence="10"
+              groups="expense_reimbursement.group_expense_employee"/>
+
+    <menuitem id="menu_expense_team"
+              name="Team Expenses"
+              parent="menu_expense_root"
+              action="action_expense_claim_manager"
+              sequence="20"
+              groups="expense_reimbursement.group_expense_manager"/>
+
+    <menuitem id="menu_expense_all"
+              name="All Expenses (Admin)"
+              parent="menu_expense_root"
+              action="action_expense_claim_admin"
+              sequence="30"
+              groups="expense_reimbursement.group_expense_admin"/>
+
+    <!-- ============================================================ -->
+    <!--  Configuration Menus                                         -->
+    <!-- ============================================================ -->
+
+    <menuitem id="menu_expense_config"
+              name="Configuration"
+              parent="menu_expense_root"
+              sequence="100"
+              groups="expense_reimbursement.group_expense_admin"/>
+
+    <menuitem id="menu_expense_config_approval"
+              name="Approval Settings"
+              parent="menu_expense_config"
+              action="action_expense_approval_config"
+              sequence="10"/>
+
+</odoo>

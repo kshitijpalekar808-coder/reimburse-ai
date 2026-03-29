@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================================ -->
+    <!--  Approval Configuration FORM                                 -->
+    <!-- ============================================================ -->
+
+    <record id="view_expense_approval_config_form" model="ir.ui.view">
+        <field name="name">expense.approval.config.form</field>
+        <field name="model">expense.approval.config</field>
+        <field name="arch" type="xml">
+            <form string="Approval Configuration">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="%(action_expense_approval_rule)d"
+                                class="oe_stat_button" type="action" icon="fa-gavel"
+                                context="{'default_config_id': active_id}">
+                            <field name="rule_count" widget="statinfo" string="Rules"/>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g., Standard Approval Flow"/></h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="company_id" readonly="1"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="description"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Approval Sequence" name="approvers">
+                            <div class="alert alert-info" role="alert">
+                                <strong>Note:</strong>
+                                Define approvers in the order they should review expenses.
+                                If an employee's manager has <em>Is Manager Approver</em> enabled,
+                                that manager is automatically inserted <strong>before</strong>
+                                this sequence.
+                            </div>
+                            <field name="approver_line_ids">
+                                <tree string="Approvers" editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="approver_id"
+                                           domain="[('expense_role', 'in', ['manager', 'admin'])]"/>
+                                    <field name="role_label"
+                                           placeholder="e.g., Finance, Director, CEO"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Conditional Rules" name="rules">
+                            <div class="alert alert-warning" role="alert">
+                                <strong>Rules are evaluated after each approval.</strong>
+                                If any rule is satisfied, remaining steps are skipped and
+                                the expense is immediately approved.
+                            </div>
+                            <field name="rule_ids">
+                                <tree string="Rules" editable="bottom"
+                                      decoration-muted="not active">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="rule_type"/>
+                                    <field name="required_percentage"
+                                           attrs="{'invisible': [('rule_type', '=', 'specific')],
+                                                   'required': [('rule_type', 'in', ['percentage', 'hybrid'])]}"/>
+                                    <field name="specific_approver_id"
+                                           attrs="{'invisible': [('rule_type', '=', 'percentage')],
+                                                   'required': [('rule_type', 'in', ['specific', 'hybrid'])]}"/>
+                                    <field name="min_amount" optional="show"/>
+                                    <field name="max_amount" optional="show"/>
+                                    <field name="active" optional="show"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!--  Approval Configuration LIST                                 -->
+    <!-- ============================================================ -->
+
+    <record id="view_expense_approval_config_list" model="ir.ui.view">
+        <field name="name">expense.approval.config.list</field>
+        <field name="model">expense.approval.config</field>
+        <field name="arch" type="xml">
+            <tree string="Approval Configurations"
+                  decoration-muted="not active">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="approver_count" string="# Approvers"/>
+                <field name="rule_count" string="# Rules"/>
+                <field name="active" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!--  Action                                                      -->
+    <!-- ============================================================ -->
+
+    <record id="action_expense_approval_config" model="ir.actions.act_window">
+        <field name="name">Approval Configuration</field>
+        <field name="res_model">expense.approval.config</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No approval configuration yet.
+            </p>
+            <p>
+                Create a configuration to define the approval sequence
+                and conditional rules for your company.
+            </p>
+        </field>
+    </record>
+
+</odoo>

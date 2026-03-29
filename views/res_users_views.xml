@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================================================================ -->
+    <!--  Extend res.users form view with Expense Management tab          -->
+    <!-- ================================================================ -->
+
+    <record id="view_users_form_expense" model="ir.ui.view">
+        <field name="name">res.users.form.expense.reimbursement</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page string="Expense Settings" name="expense_settings">
+                    <group>
+                        <group string="Role &amp; Hierarchy">
+                            <field name="expense_role" widget="radio"/>
+                            <field name="expense_manager_id"
+                                   attrs="{'invisible': [('expense_role', '=', 'admin')]}"/>
+                            <field name="is_manager_approver"
+                                   attrs="{'invisible': [('expense_role', '=', 'employee')]}"/>
+                        </group>
+                        <group string="Team">
+                            <field name="managed_employee_ids"
+                                   attrs="{'invisible': [('expense_role', '=', 'employee')]}"
+                                   widget="many2many_tags"/>
+                        </group>
+                    </group>
+                </page>
+            </notebook>
+        </field>
+    </record>
+
+</odoo>

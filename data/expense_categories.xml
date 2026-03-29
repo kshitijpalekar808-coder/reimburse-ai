@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!--
+            Default expense categories loaded on install.
+            noupdate="1" means these won't be overwritten on module upgrade.
+        -->
+
+        <record id="cat_travel" model="expense.category">
+            <field name="name">Travel &amp; Transportation</field>
+            <field name="code">TRAVEL</field>
+            <field name="description">Flights, trains, taxis, fuel, toll charges.</field>
+        </record>
+
+        <record id="cat_accommodation" model="expense.category">
+            <field name="name">Accommodation</field>
+            <field name="code">HOTEL</field>
+            <field name="description">Hotels, guesthouses, service apartments.</field>
+        </record>
+
+        <record id="cat_meals" model="expense.category">
+            <field name="name">Meals &amp; Entertainment</field>
+            <field name="code">MEALS</field>
+            <field name="description">Business lunches, team dinners, client entertainment.</field>
+        </record>
+
+        <record id="cat_office" model="expense.category">
+            <field name="name">Office Supplies</field>
+            <field name="code">OFFICE</field>
+            <field name="description">Stationery, printer cartridges, desk accessories.</field>
+        </record>
+
+        <record id="cat_software" model="expense.category">
+            <field name="name">Software &amp; Subscriptions</field>
+            <field name="code">SW</field>
+            <field name="description">Saas tools, cloud services, app subscriptions.</field>
+        </record>
+
+        <record id="cat_communication" model="expense.category">
+            <field name="name">Communication</field>
+            <field name="code">COMM</field>
+            <field name="description">Mobile bills, internet, phone accessories.</field>
+        </record>
+
+        <record id="cat_training" model="expense.category">
+            <field name="name">Training &amp; Conferences</field>
+            <field name="code">TRAIN</field>
+            <field name="description">Course fees, conference tickets, workshop registration.</field>
+        </record>
+
+        <record id="cat_medical" model="expense.category">
+            <field name="name">Medical</field>
+            <field name="code">MED</field>
+            <field name="description">Medical bills covered under company policy.</field>
+        </record>
+
+        <record id="cat_other" model="expense.category">
+            <field name="name">Other</field>
+            <field name="code">OTHER</field>
+            <field name="description">Miscellaneous expenses not covered by other categories.</field>
+        </record>
+
+    </data>
+</odoo>
